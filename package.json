@@ -1,0 +1,14 @@
+{
+  "name": "universal-market-uz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal Market Uz website with Telegram admin bot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
