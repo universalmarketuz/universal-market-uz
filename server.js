@@ -17,6 +17,7 @@ function writeJson(file, value) { fs.writeFileSync(file, JSON.stringify(value, n
 
 app.get('/api/products', (req, res) => res.json(readJson(DATA, [])));
 app.get('/api/settings', (req, res) => res.json(readJson(SETTINGS, {contactUrl:'https://t.me/'})));
+app.get('/health', (req, res) => res.json({ ok: true, service: 'Universal Market Uz' }));
 
 const token = process.env.BOT_TOKEN;
 const adminId = String(process.env.ADMIN_ID || '');
@@ -63,7 +64,7 @@ if (token && adminId) {
   bot.onText(/^\/contact\s+(https:\/\/\S+)$/, (msg, match) => {
     if (!isAdmin(msg)) return;
     writeJson(SETTINGS, {contactUrl: match[1]});
-    bot.sendMessage(msg.chat.id, 'Aloqa havolasi saqlandi. (Hozirgi boshlang‘ich sahifada tugma HTML ichida; keyingi sozlashda API ga ulanadi.)');
+    bot.sendMessage(msg.chat.id, 'Aloqa havolasi saqlandi.');
   });
 } else {
   console.log('Telegram bot ishga tushmadi: BOT_TOKEN va ADMIN_ID muhit o‘zgaruvchilarini sozlang.');

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Universal Market Uz</title>
+  <style>
+    :root{--bg:#f4f6fb;--ink:#172033;--muted:#68738a;--brand:#2457e6;--card:#fff}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:linear-gradient(120deg,#101827,#203c78);color:white;padding:22px 6vw 52px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;margin:auto}
+    .logo{font-size:20px;font-weight:800;letter-spacing:.2px}.badge{font-size:12px;color:#dce6ff;border:1px solid #6176a8;padding:7px 11px;border-radius:30px}
+    .hero{max-width:1100px;margin:54px auto 0}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:0 0 14px}
+    .hero p{color:#d9e2f8;max-width:600px;line-height:1.6;margin:0 0 24px}
+    .button{display:inline-block;background:#fff;color:#183b9d;text-decoration:none;font-weight:700;padding:13px 19px;border-radius:12px}
+    main{max-width:1100px;margin:-24px auto 0;padding:0 20px 60px}
+    .toolbar{background:#fff;padding:15px;border-radius:16px;box-shadow:0 10px 35px #15244b12;display:flex;gap:12px;align-items:center}
+    input{width:100%;border:1px solid #e0e5ef;border-radius:10px;padding:13px;font-size:15px;outline:none}
+    h2{margin:32px 0 16px;font-size:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid #e9edf5;border-radius:16px;overflow:hidden;box-shadow:0 8px 25px #15244b09}
+    .visual{height:145px;background:linear-gradient(135deg,#e7edff,#dce7ff);display:grid;place-items:center;font-size:48px}
+    .content{padding:16px}.content h3{margin:0 0 8px;font-size:17px}.content p{color:var(--muted);line-height:1.45;margin:0 0 13px;font-size:14px}
+    .price{font-weight:800;color:var(--brand)}.empty{padding:28px;background:#fff;border-radius:14px;color:var(--muted);text-align:center}
+    footer{text-align:center;color:var(--muted);padding:25px 15px;font-size:13px}
+    @media(max-width:560px){header{padding-bottom:45px}.hero{margin-top:42px}.toolbar{padding:10px}}
+  </style>
+</head>
+<body>
+<header>
+  <nav><div class="logo">🛍️ Universal Market Uz</div><div class="badge">ONLINE MARKET</div></nav>
+  <section class="hero">
+    <h1>Universal Market Uz</h1>
+    <p>Kerakli mahsulot va xizmatlarni bir joydan toping. Yangiliklar va takliflar bilan tanishing.</p>
+    <a class="button" id="contact" href="https://t.me/" target="_blank" rel="noopener">Telegram orqali bog‘lanish</a>
+  </section>
+</header>
+<main>
+  <div class="toolbar"><input id="search" type="search" placeholder="Mahsulotlarni qidirish..." aria-label="Mahsulotlarni qidirish"></div>
+  <h2>Mahsulotlar va xizmatlar</h2>
+  <section id="products" class="grid"><div class="empty">Mahsulotlar yuklanmoqda...</div></section>
+</main>
+<footer>© <span id="year"></span> Universal Market Uz. Barcha huquqlar himoyalangan.</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  let items = [];
+  const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function render(){
+    const q=document.getElementById('search').value.toLowerCase();
+    const found=items.filter(x=>(x.name+' '+x.description).toLowerCase().includes(q));
+    const root=document.getElementById('products');
+    if(!found.length){root.innerHTML='<div class="empty">Hozircha mahsulot topilmadi.</div>';return;}
+    root.innerHTML=found.map(x=>`<article class="card"><div class="visual">${safe(x.emoji||'🛍️')}</div><div class="content"><h3>${safe(x.name)}</h3><p>${safe(x.description)}</p><div class="price">${safe(x.price||'Narx kelishiladi')}</div></div></article>`).join('');
+  }
+  fetch('/api/products').then(r=>{if(!r.ok) throw new Error('API error'); return r.json();}).then(data=>{items=Array.isArray(data)?data:[];render();})
+    .catch(()=>{document.getElementById('products').innerHTML='<div class="empty">Mahsulotlarni yuklab bo‘lmadi. Keyinroq qayta urinib ko‘ring.</div>';});
+  fetch('/api/settings').then(r=>r.json()).then(data=>{if(data.contactUrl) document.getElementById('contact').href=data.contactUrl;}).catch(()=>{});
+  document.getElementById('search').addEventListener('input',render);
+</script>
+</body>
+</html>

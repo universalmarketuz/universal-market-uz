@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "name": "Namunaviy mahsulot",
+    "description": "Bu namunaviy kartani Telegram bot orqali o‘zingizning mahsulotingiz bilan almashtiring.",
+    "price": "Narx kelishiladi",
+    "emoji": "🛍️"
+  }
+]
